@@ -1,0 +1,27 @@
+<h1>Edit Project</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ project.name }}" required>
+
+    <br><br>
+
+    <label>Description:</label>
+    <textarea name="description">{{ project.description }}</textarea>
+
+    <br><br>
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="planning" {% if project.status == 'planning' %}selected{% endif %}>Planning</option>
+        <option value="active" {% if project.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="completed" {% if project.status == 'completed' %}selected{% endif %}>Completed</option>
+        <option value="archived" {% if project.status == 'archived' %}selected{% endif %}>Archived</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Save</button>
+</form>

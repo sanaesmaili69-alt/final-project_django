@@ -1,0 +1,13 @@
+<h1>{{ team.name }}</h1>
+
+<p>Organization: {{ team.organization }}</p>
+
+<h2>Members</h2>
+
+{% for member in members %}
+    <p>
+        {{ member.user.username }} - {{ member.role }}
+    </p>
+{% empty %}
+    <p>No members found.</p>
+{% endfor %}

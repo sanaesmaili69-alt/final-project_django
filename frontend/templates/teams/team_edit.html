@@ -1,0 +1,12 @@
+<h1>Edit Team</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Team name:</label>
+    <input type="text" name="name" value="{{ team.name }}">
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'team_detail' team.id %}">Cancel</a>

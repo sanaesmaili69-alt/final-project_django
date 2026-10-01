@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ project.name }}</title>
+</head>
+<body>
+
+    <h1>{{ project.name }}</h1>
+
+    <p>
+        <strong>Description:</strong>
+        {{ project.description|default:"No description" }}
+    </p>
+
+    <p>
+        <strong>Organization:</strong>
+        {{ project.organization.name }}
+    </p>
+
+    <p>
+        <strong>Team:</strong>
+        {{ project.team.name }}
+    </p>
+
+    <p>
+        <strong>Created by:</strong>
+        {{ project.created_by.username }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ project.get_status_display }}
+    </p>
+
+    <p>
+        <strong>Created at:</strong>
+        {{ project.created_at }}
+    </p>
+
+    <p>
+        <strong>Updated at:</strong>
+        {{ project.updated_at }}
+    </p>
+
+    <hr>
+
+    <a href="{% url 'project_edit' project.id %}">
+        Edit Project
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'project_delete' project.id %}">
+        Delete Project
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'project_list' %}">
+        Back to Projects
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Dashboard</h1>
+
+    <p>
+        Welcome,
+        {{ request.user.username }}
+    </p>
+
+    <hr>
+
+
+    <!-- Overview -->
+
+    <h2>Overview</h2>
+
+    <div>
+
+        <div>
+            <h3>Teams</h3>
+            <p>{{ team_count }}</p>
+        </div>
+
+        <div>
+            <h3>Projects</h3>
+            <p>{{ project_count }}</p>
+        </div>
+
+        <div>
+            <h3>Total Tasks</h3>
+            <p>{{ task_stats.total }}</p>
+        </div>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- Task Status -->
+
+    <h2>Task Status</h2>
+
+    <div>
+
+        <p>
+            To Do:
+            {{ task_stats.todo }}
+        </p>
+
+        <p>
+            In Progress:
+            {{ task_stats.in_progress }}
+        </p>
+
+        <p>
+            Review:
+            {{ task_stats.review }}
+        </p>
+
+        <p>
+            Done:
+            {{ task_stats.done }}
+        </p>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- Latest Tasks -->
+
+    <h2>Latest Tasks</h2>
+
+    {% if latest_tasks %}
+
+        {% for task in latest_tasks %}
+
+            <div>
+
+                <h3>
+                    <a href="{% url 'task_detail' task.id %}">
+                        {{ task.title }}
+                    </a>
+                </h3>
+
+                <p>
+                    Project:
+                    {{ task.project.name }}
+                </p>
+
+                <p>
+                    Team:
+                    {{ task.team.name }}
+                </p>
+
+                <p>
+                    Status:
+                    {{ task.get_status_display }}
+                </p>
+
+                <p>
+                    Priority:
+                    {{ task.get_priority_display }}
+                </p>
+
+                {% if task.assigned_to %}
+                    <p>
+                        Assigned to:
+                        {{ task.assigned_to.username }}
+                    </p>
+                {% else %}
+                    <p>
+                        Assigned to:
+                        Nobody
+                    </p>
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No tasks found.
+        </p>
+
+    {% endif %}
+
+
+    <!-- Navigation -->
+
+    <h2>Navigation</h2>
+
+    <p>
+        <a href="{% url 'team_list' %}">
+            Teams
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'project_list' %}">
+            Projects
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'task_list' %}">
+            Tasks
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </p>
+
+</body>
+
+</html>
+

@@ -1,0 +1,38 @@
+<h1>Create Project</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    <label>Description:</label>
+    <textarea name="description"></textarea>
+
+    <br><br>
+
+    <label>Team:</label>
+    <select name="team" required>
+        {% for team in teams %}
+            <option value="{{ team.id }}">
+                {{ team.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="planning">Planning</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="archived">Archived</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Create Project</button>
+</form>

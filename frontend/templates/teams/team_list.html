@@ -1,0 +1,11 @@
+<h1>Teams</h1>
+
+{% for team in teams %}
+    <p>
+        <a href="{% url 'team_detail' team.id %}">
+            {{ team.name }}
+        </a>
+    </p>
+{% empty %}
+    <p>No teams found.</p>
+{% endfor %}

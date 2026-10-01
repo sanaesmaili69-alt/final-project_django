@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tasks</title>
+</head>
+
+<body>
+
+    <h1>Tasks</h1>
+
+
+    <!-- Search and Filters -->
+
+    <form method="get">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search tasks..."
+            value="{{ search }}"
+        >
+
+        <select name="status">
+
+            <option value="">
+                All Statuses
+            </option>
+
+            {% for value, label in status_choices %}
+
+                <option
+                    value="{{ value }}"
+                    {% if selected_status == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <select name="priority">
+
+            <option value="">
+                All Priorities
+            </option>
+
+            {% for value, label in priority_choices %}
+
+                <option
+                    value="{{ value }}"
+                    {% if selected_priority == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <button type="submit">
+            Search
+        </button>
+
+        <a href="{% url 'task_list' %}">
+            Clear
+        </a>
+
+    </form>
+
+
+    <hr>
+
+
+    <!-- Create Task -->
+
+    <p>
+        <a href="{% url 'task_create' %}">
+            Create Task
+        </a>
+    </p>
+
+
+    <!-- Task List -->
+
+    {% if page_obj %}
+
+        {% for task in page_obj %}
+
+            <div>
+
+                <h2>
+                    <a href="{% url 'task_detail' task.id %}">
+                        {{ task.title }}
+                    </a>
+                </h2>
+
+                <p>
+                    Project:
+                    {{ task.project.name }}
+                </p>
+
+                <p>
+                    Team:
+                    {{ task.team.name }}
+                </p>
+
+                <p>
+                    Status:
+                    {{ task.get_status_display }}
+                </p>
+
+                <p>
+                    Priority:
+                    {{ task.get_priority_display }}
+                </p>
+
+                {% if task.assigned_to %}
+
+                    <p>
+                        Assigned to:
+                        {{ task.assigned_to.username }}
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Assigned to:
+                        Nobody
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No tasks found.
+        </p>
+
+    {% endif %}
+
+
+    <!-- Pagination -->
+
+    {% if page_obj.has_previous %}
+
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search }}&status={{ selected_status }}&priority={{ selected_priority }}">
+            Previous
+        </a>
+
+    {% endif %}
+
+
+    <span>
+        Page {{ page_obj.number }}
+        of
+        {{ page_obj.paginator.num_pages }}
+    </span>
+
+
+    {% if page_obj.has_next %}
+
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search }}&status={{ selected_status }}&priority={{ selected_priority }}">
+            Next
+        </a>
+
+    {% endif %}
+
+
+    <br>
+    <br>
+
+    <a href="{% url 'dashboard' %}">
+        Dashboard
+    </a>
+
+</body>
+
+</html>

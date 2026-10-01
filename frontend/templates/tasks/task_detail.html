@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ task.title }}</title>
+</head>
+<body>
+
+    <h1>{{ task.title }}</h1>
+
+    <p><strong>Description:</strong> {{ task.description|default:"No description" }}</p>
+    <p><strong>Project:</strong> {{ task.project.name }}</p>
+    <p><strong>Team:</strong> {{ task.team.name }}</p>
+    <p><strong>Status:</strong> {{ task.get_status_display }}</p>
+    <p><strong>Priority:</strong> {{ task.get_priority_display }}</p>
+
+    <p>
+        <strong>Assigned to:</strong>
+        {% if task.assigned_to %}
+            {{ task.assigned_to.username }}
+        {% else %}
+            Nobody
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Due date:</strong>
+        {{ task.due_date|default:"No due date" }}
+    </p>
+
+    <hr>
+
+    <a href="{% url 'task_edit' task.id %}">
+        Edit
+    </a>
+
+    |
+
+    <a href="{% url 'task_delete' task.id %}">
+        Delete
+    </a>
+
+    |
+
+    <a href="{% url 'task_list' %}">
+        Back
+    </a>
+
+</body>
+</html>
